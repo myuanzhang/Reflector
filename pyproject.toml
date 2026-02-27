@@ -1,0 +1,34 @@
+[project]
+name = "reflector"
+version = "0.1.0"
+description = "优质文章策展系统 - 发现、翻译和策展海外优质英文文章"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "openai>=1.0.0",
+    "httpx>=0.25.0",
+    "trafilatura>=1.6.0",
+    "python-dotenv>=1.0.0",
+    "click>=8.1.0",
+    "rich>=13.0.0",
+    "brotli>=1.0.9",
+]
+
+[project.optional-dependencies]
+anthropic = ["anthropic>=0.20.0"]
+google = ["google-generativeai>=0.5.0"]
+all = [
+    "anthropic>=0.20.0",
+    "google-generativeai>=0.5.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+]
+
+[project.scripts]
+reflector = "reflector.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
